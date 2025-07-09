@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Item from "./components/Item";
+import Image from 'next/image';
+import Item from './components/Item';
 
 export default function Home() {
   return (
@@ -9,7 +9,10 @@ export default function Home() {
           <div className="w-(--max-w-page) p-(--p-lr) flex justify-start">
             <div className="max-w-(--hero-w) text-white">
               <h1 className="text-2xl pb-1">Welcome to PokéMart</h1>
-              <h2 className="text-base">Normal, fighting, electric-galore! Explore our shelves to see what’s in store.</h2>
+              <h2 className="text-base">
+                Normal, fighting, electric-galore! Explore our shelves to see
+                what’s in store.
+              </h2>
             </div>
           </div>
         </div>

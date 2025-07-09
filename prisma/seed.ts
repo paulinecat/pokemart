@@ -7,7 +7,9 @@ async function seed() {
   const offset = parseInt(process.argv[2] || '0', 10); // batch start index
 
   // Get a list of 100 Pokemon names and URLs
-  const res = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
+  const res = await fetch(
+    `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`
+  );
   const data = await res.json();
   const results = data.results;
 
@@ -22,21 +24,23 @@ async function seed() {
 
     await prisma.pokemon.upsert({
       where: {
-        pokeApiId
+        pokeApiId,
       },
       update: {},
       create: {
         name,
         pokeApiId,
         price,
-        stock
-      }
+        stock,
+      },
     });
 
     console.log(`✔ Added ${name} (ID: ${pokeApiId}) to PokeMart`);
   }
 
-  console.log(`✔ Seeded ${results.length} Pokemon from ${offset + 1} to ${offset + results.length}.`);
+  console.log(
+    `✔ Seeded ${results.length} Pokemon from ${offset + 1} to ${offset + results.length}.`
+  );
 }
 
 seed()
